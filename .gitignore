@@ -1,0 +1,9 @@
+.DS_Store
+.obsidian/
+.venv/
+.cortex/
+.cursor/rules/cortex-*.mdc
+__pycache__/
+*.pyc
+# Smart Environment
+.smart-env

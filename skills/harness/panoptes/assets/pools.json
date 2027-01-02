@@ -1,0 +1,31 @@
+{
+  "orch": { "pool": "opus" },
+  "pools": {
+    "sonnet": { "class": "do", "default": true, "agent": "claude", "model": "sonnet", "effort": "medium", "max": 4, "use": "Everyday agentic work: implement a clear plan, refactor, run and fix tests." },
+    "haiku": { "class": "do", "agent": "claude", "model": "haiku", "effort": "low", "max": 2, "use": "Fast lookups, inventories and mechanical edits." },
+    "opus": { "class": "think", "agent": "claude", "model": "opus", "effort": "medium", "max": 2, "use": "Heavy inference: plans, design, hard bugs, checking and judging." },
+    "fable": { "class": "think", "agent": "claude", "model": "fable", "effort": "high", "max": 1, "off": true, "use": "The hardest inference. Can spend paid usage credits, so it is off unless the user turns it on." },
+    "astra": { "class": "think", "agent": "codex", "model": "gpt-6.3-astra", "effort": "medium", "max": 2, "use": "Heavy inference from the other vendor: plans, hard problems, checking Claude's work.", "args": ["--approve-for-me", "--disable", "hooks"] },
+    "sol": { "class": "do", "default": true, "agent": "codex", "model": "gpt-6.2-sol", "effort": "medium", "max": 3, "use": "Everyday coding on the other vendor's limits.", "args": ["--approve-for-me", "--disable", "hooks"] }
+  },
+  "review": { "claude": "astra", "codex": "opus" },
+  "judges": ["opus", "astra"],
+  "week_reserve": { "claude": 10, "codex": 10 },
+  "week_free_hours": 12,
+  "keep_worktrees_days": 14,
+  "notify": "",
+  "worker_memory": "own",
+  "brief_parts": "on",
+  "memory": { "reserve_mb": 768, "pane_mb": 350, "t3_mb": 8, "alone_mb": 1200 },
+  "t3": "auto",
+  "t3_tools": "short",
+  "claude_tools": "short",
+  "pressure": { "tight": { "cpu": 40, "io": 40, "memory": 10 }, "strained": { "cpu": 75, "io": 65, "memory": 25 } },
+  "cache_minutes": { "claude": 55, "codex": 30 },
+  "reopen_tokens": { "cold": 60000, "warm": 200000 },
+  "contract_minutes": { "worker": 30, "orch": 15, "check_in": 30 },
+  "compact_window": 400000,
+  "spend_weights": {"dated": "2026-12-24", "source": "Codex: OpenAI ChatGPT rate card, credits per million (help.openai.com/en/articles/12642688). Claude: ratios inside one model, from our own measurement of local sessions", "order": ["fresh", "cache read", "cache write", "output"], "models": {"gpt-6.2-sol": [50, 2.5, 0, 250], "gpt-6.3-astra": [200, 10, 0, 1000], "claude-": [1, 0.1, 2, 5]}},
+  "rotate_soft": 0.55,
+  "rotate_hard": 0.8
+}

@@ -1,0 +1,30 @@
+Vendored for Cortex offline enterprise deployments.
+
+Reason:
+Some target Codex and Claude environments cannot access the internet at
+runtime, so the skill carries its upstream workflow, runtime and fonts.
+
+Source:
+- frontend-slides: https://github.com/zarazhangrui/frontend-slides
+
+License:
+MIT, see frontend-slides/LICENSE. Preserve it when refreshing this payload.
+
+Not carried since December 2026:
+- beautiful-html-templates: https://github.com/zarazhangrui/beautiful-html-templates
+- frontend-slides/bold-template-pack/, except deck-stage.js. The upstream
+  SKILL.md and README.md still describe it.
+
+Refresh rule:
+Update vendored files in Cortex source, validate, commit, then redeploy
+native packages. Do not make generated Codex or Claude packages the
+source of truth.
+
+Packaging note:
+Keep the path of frontend-slides/bold-template-pack/deck-stage.js: decks
+load the runtime from there.
+
+Font note:
+Fonts are separate, under ../assets/fonts/, with their sources in
+FONT-SOURCES.md. Do not add one from another CDN until its license and
+provenance are verified.
